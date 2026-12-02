@@ -67,12 +67,12 @@ const style = `
 .ary-title { max-width: 700px; margin: 0; color: var(--green); font-size: clamp(56px, 7vw, 82px); font-weight: 600; line-height: 1.38; }
 .ary-title span { display: inline; color: #916022; white-space: nowrap; }
 .ary-subtitle { margin: 11px 0 0; color: #383831; font-size: 22px; font-weight: 600; line-height: 1.7; }
-.ary-credit-panel { max-width: 720px; margin-top: 16px; padding: 15px 18px; border: 1px solid #d9c69f; border-left: 5px solid var(--saffron); border-radius: 9px; background: linear-gradient(135deg, #fffdf7, #f4ecd9); box-shadow: 0 8px 24px rgba(55, 44, 25, .07); }
-.ary-credit-label { margin: 0 0 5px; color: #805724; font-size: 12px; font-weight: 800; line-height: 1.5; }
-.ary-author-line { margin: 0; color: var(--muted); font-size: 15px; font-weight: 650; line-height: 1.75; }
-.ary-author-name { display: inline; padding: 1px 6px; border: 1px solid #d7bf8d; border-radius: 5px; background: #f2e4c3; color: var(--green); font-size: 1.12em; font-weight: 850; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.ary-author-blessing { margin: 8px 0 0; color: #514739; font-size: 15px; line-height: 1.85; }
-.ary-guru-highlight { padding: 1px 4px; border: 1px solid #ddc898; border-radius: 4px; background: #f4e8ca; color: #244536; font-size: 1.04em; font-weight: 800; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ary-credit-stack { max-width: 720px; margin-top: 16px; }
+.ary-author-line, .ary-blessing-line { margin: 0; color: var(--muted); font-size: 16px; font-weight: 600; line-height: 1.75; }
+.ary-credit-label { color: #805724; font-weight: 750; }
+.ary-author-name, .ary-guru-highlight { color: var(--green); font-size: 1.04em; font-weight: 800; }
+.ary-blessing-line { margin-top: 2px; }
+.ary-author-blessing { max-width: 680px; margin: 7px 0 0; color: #514739; font-size: 14px; line-height: 1.8; }
 .ary-description { max-width: 650px; margin: 13px 0 0; color: #55544e; font-size: 17px; line-height: 1.9; }
 .ary-book-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
 .ary-price { color: var(--ink); font-size: 22px; font-weight: 700; white-space: nowrap; }
@@ -151,10 +151,10 @@ const style = `
   .ary-title { font-size: clamp(43px, 12vw, 55px); line-height: 1.45; }
   .ary-subtitle { margin-top: 6px; font-size: 18px; }
   .ary-author-line { margin-top: 2px; font-size: 14px; }
-  .ary-credit-panel { margin-top: 12px; padding: 12px 13px; }
-  .ary-author-line, .ary-author-blessing { font-size: 13px; line-height: 1.8; }
-  .ary-author-name { font-size: 1.08em; }
-  .ary-guru-highlight { font-size: 1em; }
+  .ary-credit-stack { margin-top: 12px; }
+  .ary-author-line, .ary-blessing-line { font-size: 14px; line-height: 1.8; }
+  .ary-author-name, .ary-guru-highlight { font-size: 1em; }
+  .ary-author-blessing { font-size: 13px; }
   .ary-description { margin-top: 10px; font-size: 14px; line-height: 1.85; }
   .ary-book-buy { margin-top: 17px; gap: 10px 14px; }
   .ary-order { min-height: 46px; padding-inline: 14px; font-size: 13px; }
@@ -265,10 +265,10 @@ export default function AryavartPage() {
             <p className="ary-kicker">एक अनूठा हिंदी साहित्यिक प्रयोग</p>
             <h1 className="ary-title">आर्यावर्त <span>का गौरव</span></h1>
             <p className="ary-subtitle">पाँच ओष्ठ्य वर्णों के बिना रची गई पुस्तक</p>
-            <section className="ary-credit-panel" aria-label="लेखक और गुरु-परंपरा">
-              <p className="ary-credit-label">लेखक एवं गुरु-परंपरा</p>
+            <section className="ary-credit-stack" aria-label="लेखक और गुरु-परंपरा">
               <p className="ary-author-line">लेखक · <strong className="ary-author-name">मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’</strong></p>
-              <p className="ary-author-blessing">परम पूज्य बंधु बेलड़ी <strong className="ary-guru-highlight">आ.भ. श्री जिन-हेमचंद्रसागर सूरीश्वरजी म.सा.</strong> के शिष्यरत्न <strong className="ary-guru-highlight">प.पू. आ.भ. श्री सम्यकचंद्रसागर सूरीश्वरजी म.सा.</strong> के शिष्य <strong className="ary-guru-highlight">मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’</strong>; <strong className="ary-guru-highlight">पूज्य आ.भ. श्री तारकचंद्रसागर सूरीश्वरजी म.सा.</strong> के पावन आशीर्वाद से।</p>
+              <p className="ary-blessing-line"><span className="ary-credit-label">आशीर्वाद · </span><strong className="ary-guru-highlight">पूज्य आ.भ. श्री तारकचंद्रसागर सूरीश्वरजी म.सा.</strong></p>
+              <p className="ary-author-blessing">परम पूज्य बंधु बेलड़ी आ.भ. श्री जिन-हेमचंद्रसागर सूरीश्वरजी म.सा. के शिष्यरत्न प.पू. आ.भ. श्री सम्यकचंद्रसागर सूरीश्वरजी म.सा. के शिष्य।</p>
             </section>
             <p className="ary-description"><strong>प, फ, ब, भ और म</strong>—हिंदी के रोज़मर्रा के पाँच वर्ण। इस पूरी कृति में इनका प्रयोग नहीं किया गया। इसी कठिन नियम के भीतर प्रवचन, चिंतन और जीवन से जुड़े विचार सरल भाषा में रखे गए हैं।</p>
             <div className="ary-book-buy"><span className="ary-price">₹300 <small>प्रति पुस्तक</small></span><a className="ary-order" href={ORDER_URL} target="_blank" rel="noopener noreferrer">WhatsApp पर ऑर्डर करें ↗</a></div>
