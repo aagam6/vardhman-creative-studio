@@ -27,10 +27,16 @@ const PVCLiveRedirect = lazy(() => import('@/pages/PVCLiveRedirect.jsx'));
 
 
 const PageLoader = () => (
-    <div className="min-h-screen bg-background flex items-center justify-center">
+    <div
+        className="min-h-screen flex items-center justify-center"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        style={{ backgroundColor: '#f8f6f0', color: '#244536' }}
+    >
         <div className="flex flex-col items-center gap-4">
-            <div className="w-8 h-8 rounded-full border-2 border-purple-500/20 border-t-purple-500 animate-spin" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Loading</span>
+            <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: '#d8cdb7', borderTopColor: '#ae682b' }} />
+            <span className="text-sm font-semibold" lang="hi">पृष्ठ खुल रहा है…</span>
         </div>
     </div>
 );
