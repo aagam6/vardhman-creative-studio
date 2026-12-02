@@ -68,11 +68,10 @@ const style = `
 .ary-title span { display: inline; color: #916022; white-space: nowrap; }
 .ary-subtitle { margin: 11px 0 0; color: #383831; font-size: 22px; font-weight: 600; line-height: 1.7; }
 .ary-credit-stack { max-width: 720px; margin-top: 16px; }
-.ary-author-line, .ary-blessing-line { margin: 0; color: var(--muted); font-size: 16px; font-weight: 600; line-height: 1.75; }
+.ary-author-line { margin: 0; color: var(--muted); font-size: 16px; font-weight: 600; line-height: 1.75; }
 .ary-credit-label { color: #805724; font-weight: 750; }
 .ary-author-name, .ary-guru-highlight { color: var(--green); font-size: 1.04em; font-weight: 800; }
-.ary-blessing-line { margin-top: 2px; }
-.ary-author-blessing { max-width: 680px; margin: 7px 0 0; color: #514739; font-size: 14px; line-height: 1.8; }
+.ary-author-blessing { max-width: 700px; margin: 3px 0 0; color: #514739; font-size: 15px; line-height: 1.8; }
 .ary-description { max-width: 650px; margin: 13px 0 0; color: #55544e; font-size: 17px; line-height: 1.9; }
 .ary-book-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
 .ary-price { color: var(--ink); font-size: 22px; font-weight: 700; white-space: nowrap; }
@@ -152,9 +151,9 @@ const style = `
   .ary-subtitle { margin-top: 6px; font-size: 18px; }
   .ary-author-line { margin-top: 2px; font-size: 14px; }
   .ary-credit-stack { margin-top: 12px; }
-  .ary-author-line, .ary-blessing-line { font-size: 14px; line-height: 1.8; }
+  .ary-author-line { font-size: 14px; line-height: 1.8; }
   .ary-author-name, .ary-guru-highlight { font-size: 1em; }
-  .ary-author-blessing { font-size: 13px; }
+  .ary-author-blessing { font-size: 14px; }
   .ary-description { margin-top: 10px; font-size: 14px; line-height: 1.85; }
   .ary-book-buy { margin-top: 17px; gap: 10px 14px; }
   .ary-order { min-height: 46px; padding-inline: 14px; font-size: 13px; }
@@ -267,8 +266,7 @@ export default function AryavartPage() {
             <p className="ary-subtitle">पाँच ओष्ठ्य वर्णों के बिना रची गई पुस्तक</p>
             <section className="ary-credit-stack" aria-label="लेखक और गुरु-परंपरा">
               <p className="ary-author-line">लेखक · <strong className="ary-author-name">मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’</strong></p>
-              <p className="ary-blessing-line"><span className="ary-credit-label">आशीर्वाद · </span><strong className="ary-guru-highlight">पूज्य आ.भ. श्री तारकचंद्रसागर सूरीश्वरजी म.सा.</strong></p>
-              <p className="ary-author-blessing">परम पूज्य बंधु बेलड़ी आ.भ. श्री जिन-हेमचंद्रसागर सूरीश्वरजी म.सा. के शिष्यरत्न प.पू. आ.भ. श्री सम्यकचंद्रसागर सूरीश्वरजी म.सा. के शिष्य।</p>
+              <p className="ary-author-blessing"><span className="ary-credit-label">आशीर्वाद एवं गुरु-परंपरा · </span><strong className="ary-guru-highlight">पूज्य आ.भ. श्री तारकचंद्रसागर सूरीश्वरजी म.सा.</strong> के पावन आशीर्वाद से। परम पूज्य बंधु बेलड़ी <strong className="ary-guru-highlight">आ.भ. श्री जिन-हेमचंद्रसागर सूरीश्वरजी म.सा.</strong> के शिष्यरत्न <strong className="ary-guru-highlight">प.पू. आ.भ. श्री सम्यकचंद्रसागर सूरीश्वरजी म.सा.</strong> के शिष्य <strong className="ary-author-name">मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’</strong>।</p>
             </section>
             <p className="ary-description"><strong>प, फ, ब, भ और म</strong>—हिंदी के रोज़मर्रा के पाँच वर्ण। इस पूरी कृति में इनका प्रयोग नहीं किया गया। इसी कठिन नियम के भीतर प्रवचन, चिंतन और जीवन से जुड़े विचार सरल भाषा में रखे गए हैं।</p>
             <div className="ary-book-buy"><span className="ary-price">₹300 <small>प्रति पुस्तक</small></span><a className="ary-order" href={ORDER_URL} target="_blank" rel="noopener noreferrer">WhatsApp पर ऑर्डर करें ↗</a></div>
