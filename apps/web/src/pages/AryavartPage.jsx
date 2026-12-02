@@ -68,6 +68,7 @@ const style = `
 .ary-title span { display: inline; color: #916022; white-space: nowrap; }
 .ary-subtitle { margin: 11px 0 0; color: #383831; font-size: 22px; font-weight: 600; line-height: 1.7; }
 .ary-author-line { margin: 3px 0 0; color: var(--saffron); font-size: 16px; font-weight: 700; line-height: 1.7; }
+.ary-author-blessing { max-width: 690px; margin: 10px 0 0; padding: 12px 15px; border-left: 3px solid var(--saffron); background: rgba(233, 222, 198, .42); color: #514739; font-size: 15px; line-height: 1.9; }
 .ary-description { max-width: 650px; margin: 13px 0 0; color: #55544e; font-size: 17px; line-height: 1.9; }
 .ary-book-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
 .ary-price { color: var(--ink); font-size: 22px; font-weight: 700; white-space: nowrap; }
@@ -146,6 +147,7 @@ const style = `
   .ary-title { font-size: clamp(43px, 12vw, 55px); line-height: 1.45; }
   .ary-subtitle { margin-top: 6px; font-size: 18px; }
   .ary-author-line { margin-top: 2px; font-size: 14px; }
+  .ary-author-blessing { margin-top: 9px; padding: 10px 12px; font-size: 13px; line-height: 1.85; }
   .ary-description { margin-top: 10px; font-size: 14px; line-height: 1.85; }
   .ary-book-buy { margin-top: 17px; gap: 10px 14px; }
   .ary-order { min-height: 46px; padding-inline: 14px; font-size: 13px; }
@@ -203,7 +205,7 @@ const institutions = [
     details: <>‘अमर निवास’, 14 पंचवटी प्लॉट, राजकोट – 360001, गुजरात<br /><a href="tel:+919426056930">+91 94260 56930</a></>,
   },
   {
-    name: 'नवचेतन स्कूलिंग सिस्टम',
+    name: 'नचिकेता स्कूलिंग सिस्टम',
     details: <>अंबिका टाउनशिप, गीतांजलि पार्क, मवडी, राजकोट, गुजरात<br />समय: सुबह 10 से शाम 5 बजे</>,
   },
   {
@@ -211,7 +213,7 @@ const institutions = [
     details: <>जैनम बी. शाह · 75, लावण्य सोसायटी, जीव राज मेहता हॉस्पिटल के निकट, वासना, अहमदाबाद – 380007<br /><a href="tel:+919429201809">+91 94292 01809</a></>,
   },
   {
-    name: 'श्री हेमंत जैन',
+    name: 'श्री हेमदत्त मेहुल जैन',
     details: <>पाटन, गुजरात<br /><a href="tel:+919423779698">+91 94237 79698</a></>,
   },
 ];
@@ -257,6 +259,7 @@ export default function AryavartPage() {
             <h1 className="ary-title">आर्यावर्त <span>का गौरव</span></h1>
             <p className="ary-subtitle">पाँच ओष्ठ्य वर्णों के बिना रची गई पुस्तक</p>
             <p className="ary-author-line">लेखक · मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’</p>
+            <p className="ary-author-blessing">परम पूज्य बंधु बेलड़ी आ.भ. श्री जिन-हेमचंद्रसागर सूरीश्वरजी म.सा. के शिष्यरत्न प.पू. आ.भ. श्री सम्यकचंद्रसागर सूरीश्वरजी म.सा. के शिष्य मुनिश्री श्रमणचंद्रसागरजी महाराज साहेब ‘यशोनंदन’, पूज्य आ.भ. श्री तारकचंद्रसागर सूरीश्वरजी म.सा. के पावन आशीर्वाद से।</p>
             <p className="ary-description"><strong>प, फ, ब, भ और म</strong>—हिंदी के रोज़मर्रा के पाँच वर्ण। इस पूरी कृति में इनका प्रयोग नहीं किया गया। इसी कठिन नियम के भीतर प्रवचन, चिंतन और जीवन से जुड़े विचार सरल भाषा में रखे गए हैं।</p>
             <div className="ary-book-buy"><span className="ary-price">₹300 <small>प्रति पुस्तक</small></span><a className="ary-order" href={ORDER_URL} target="_blank" rel="noopener noreferrer">WhatsApp पर ऑर्डर करें ↗</a></div>
           </div>
