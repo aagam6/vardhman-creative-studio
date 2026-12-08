@@ -5,7 +5,7 @@ export const updhanConfig = {
   // Local/staging never sends hits. Release/account review must enable this.
   analyticsEnabled: import.meta.env?.VITE_UPDHAN_ANALYTICS_ENABLED==='true',
   measurementId: 'G-2P4BBDPN6J',
-  youtubeUrl: 'https://www.youtube.com/watch?v=ubmQyPa-j9Q',
+  youtubeUrl: 'https://www.youtube.com/watch?v=LbMGhPAhQ3s',
   videoKind: 'event',
   registrationFormUrl: '',
 };
