@@ -8,8 +8,8 @@ const ScrollToTop = () => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         
         // Track page view in Meta Pixel on route change
-        if (!/^\/(?:admin\/updhan(?:\/|$)|vijaypataka-updhan-mahotsav(?:\/|$))/.test(pathname) && typeof window.fbq === 'function') {
-            window.fbq('track', 'PageView');
+        if (!/^\/(?:admin\/updhan(?:\/|$)|vijaypataka-updhan-mahotsav(?:\/|$))/.test(pathname) && window.__vcsSitePixelInitialized && typeof window.fbq === 'function') {
+            window.fbq('trackSingle', '1363014179298119', 'PageView');
         }
     }, [pathname]);
 

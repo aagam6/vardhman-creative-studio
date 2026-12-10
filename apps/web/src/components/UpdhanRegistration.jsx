@@ -1,3 +1,4 @@
+import {updhanPixel} from '@/lib/updhanPixel';
 import React, { useEffect, useRef, useState } from 'react';
 import { categories, steps, fields, emptyApplication, normalizeApplication, validateApplication, preparePhoto } from '@/lib/updhanRegistration';
 import {updhanSchedule,formatProgrammeDate} from '@/lib/updhanSchedule';
@@ -41,7 +42,7 @@ export default function UpdhanRegistration() {
     if (step < 4) { if (check(layout==='sheet'?undefined:step)){if(sheet||step===3)trackUpdhan('updhan_form_review');setStep(layout==='sheet'?4:step + 1);} return; }
     if (!check()) return;
     lock.current = true; setBusy(true);trackUpdhan('updhan_submit_attempt');
-    try { const savedReceipt=await attempt.current.submit({ key: key.current, data:normalizeApplication(data), photo });setReceipt(createUpdhanReceiptView(savedReceipt,data.name)); trackUpdhan('updhan_application_received',{dedupeKey:savedReceipt.id});setUncertain(false);setData(emptyApplication()); setPhoto(null); }
+    try { const savedReceipt=await attempt.current.submit({ key: key.current, data:normalizeApplication(data), photo });setReceipt(createUpdhanReceiptView(savedReceipt,data.name)); trackUpdhan('updhan_application_received',{dedupeKey:savedReceipt.id});updhanPixel().saved(savedReceipt.id);setUncertain(false);setData(emptyApplication()); setPhoto(null); }
     catch(error) {trackUpdhan('updhan_form_error',{issue_kind:submissionIssue(error,{uncertain:attempt.current.uncertain}),step:5,error_count:1});setUncertain(attempt.current.uncertain);setErrors({submit:updhanFailureMessage(error,{uncertain:attempt.current.uncertain})});requestAnimationFrame(()=>form.current?.querySelector('[role="alert"]')?.focus());}
     finally { lock.current = false; setBusy(false); }
   }
