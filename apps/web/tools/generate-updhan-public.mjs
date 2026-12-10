@@ -20,7 +20,31 @@ export function renderUpdhanPublic(html){
 }
 export function renderUpdhanRegistration(html){
  const url=updhanSeo.url+'/registration';
- return renderUpdhanPublic(html).replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"','content="noindex,follow"').replace(/<link[^>]*rel="canonical"[^>]*>/,`<link rel="canonical" href="${url}">`).replace(/<meta[^>]*property="og:url"[^>]*>/,`<meta property="og:url" content="${url}">`).replace(/<script[^>]*type="application\/ld\+json">[\s\S]*?<\/script>/g,'').replace(/<div id="root">[\s\S]*?<\/div>/,'<div id="root"><h1>विजयपताका उपधान महोत्सव · आवेदन फॉर्म</h1><p>25 April–12 June 2027 · Achalgarh, Rajasthan</p><p>Fill in your details and photograph. Admission requires organizer approval.</p></div>');
+ const steps = [
+  ['व्यक्ति', 'अपना पूरा नाम, उम्र और लिंग दर्ज करें। आवेदक की साफ तस्वीर चुनें। तस्वीर बारह मेगाबाइट तक की हो सकती है और भेजने से पहले उसका आकार अपने आप कम किया जाएगा।'],
+  ['संपर्क', 'अपना पता, शहर, राज्य और पिन कोड भरें। संपर्क के लिए मोबाइल और व्हाट्सऐप नंबर तैयार रखें। सही देश कोड चुनें और नंबर दोबारा जाँचें।'],
+  ['साधना', 'उपलब्ध विकल्पों में से अपनी साधना चुनें। पिछली तपस्या या परिवार में संयम से जुड़ी जानकारी हो तो भरें। स्वास्थ्य संबंधी जानकारी देना वैकल्पिक है।'],
+  ['सहमति', 'जानकारी के उपयोग की सूचना पढ़ें। यदि कोई परिवार का सदस्य साथ आ रहा है तो उसका नाम देना वैकल्पिक है। साथी का नाम जोड़ने से उसका प्रवेश स्वीकृत नहीं होता।'],
+  ['समीक्षा', 'आवेदन भेजने से पहले नाम, संपर्क, फोटो और साधना का विकल्प जाँचें। जानकारी गलत हो तो संबंधित चरण पर लौटकर सुधारें। आवेदन मिलने पर पंजीकरण क्रमांक संभालकर रखें।'],
+ ];
+ const faqs = [
+  ['आवेदन के लिए क्या तैयार रखें?', 'आवेदक का फोटो, पूरा पता, पिन कोड, मोबाइल और व्हाट्सऐप नंबर तैयार रखें। फोटो जेपीजी, पीएनजी या वेबपी में हो सकता है।'],
+  ['क्या आवेदन भेजने से प्रवेश निश्चित है?', 'आवेदन प्राप्त होना प्रवेश की स्वीकृति नहीं है। प्रवेश का निर्णय आयोजक आवेदन की समीक्षा के बाद करेंगे।'],
+  ['फॉर्म भरने में सहायता कहाँ मिलेगी?', 'आशीषभाई उदाणी से +91 97277 14008 पर संपर्क करें।'],
+ ];
+ const body = `<article lang="hi"><h1>विजयपताका उपधान महोत्सव · आवेदन फॉर्म</h1>
+ <p>25 अप्रैल से 12 जून 2027 · अचलगढ़, राजस्थान</p>
+ <p><strong>आवेदन ≠ प्रवेश।</strong> प्रवेश की स्वीकृति मिलने के बाद ही आने की योजना बनाएँ।</p>
+ <h2>आवेदन कैसे भरें</h2><ol>${steps.map(([name,text])=>`<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol>
+ <h2>आवेदन से जुड़े सवाल</h2>${faqs.map(([question,answer])=>`<h3>${question}</h3><p>${answer}</p>`).join('')}
+ <p>सहायता: <a href="tel:+919727714008">आशीषभाई उदाणी · +91 97277 14008</a></p></article>`;
+ const schemas = [
+  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
+  {'@context':'https://schema.org','@type':'HowTo',name:'उपधान आवेदन कैसे भरें',step:steps.map(([name,text])=>({'@type':'HowToStep',name,text}))},
+ ];
+ return renderUpdhanPublic(html).replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"','content="noindex,follow"').replace(/<link[^>]*rel="canonical"[^>]*>/,`<link rel="canonical" href="${url}">`).replace(/<meta[^>]*property="og:url"[^>]*>/,`<meta property="og:url" content="${url}">`).replace(/<script[^>]*type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
+ .replace('</head>',schemas.map(schema=>`<script data-react-helmet="true" type="application/ld+json">${JSON.stringify(schema)}</script>`).join('')+'</head>')
+ .replace(/<div id="root">[\s\S]*?<\/div>/,`<div id="root">${body}</div>`);
 }
 export async function generateUpdhanPublic(root){
  const html=await readFile(path.join(root,'index.html'),'utf8'),target=path.join(root,'vijaypataka-updhan-mahotsav');await mkdir(target,{recursive:true});await writeFile(path.join(target,'index.html'),renderUpdhanPublic(html));
