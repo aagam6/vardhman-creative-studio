@@ -1,4 +1,4 @@
-const DATASET = '1151234410856264';
+import { UPDHAN_PIXEL_ENABLED, UPDHAN_PIXEL_ID as DATASET, UPDHAN_PIXEL_HOSTS } from '../updhanPixelFlags.js';
 const ROUTES = new Set(['/vijaypataka-updhan-mahotsav', '/vijaypataka-updhan-mahotsav/registration']);
 const SDK = 'https://connect.facebook.net/en_US/fbevents.js';
 
@@ -57,5 +57,5 @@ export function createUpdhanPixel(win, doc, enabled) {
 let browserPixel;
 export function updhanPixel() {
   return browserPixel ??= createUpdhanPixel(window, document,
-    import.meta.env.PROD && import.meta.env.VITE_UPDHAN_META_PIXEL_ENABLED === 'true');
+    import.meta.env.PROD && UPDHAN_PIXEL_ENABLED && UPDHAN_PIXEL_HOSTS.includes(window.location.hostname));
 }
