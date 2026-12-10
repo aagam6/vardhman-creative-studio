@@ -2,7 +2,7 @@ export const updhanSeo={
  url:'https://vardhmancreativestudio.com/vijaypataka-updhan-mahotsav',
  title:'विजयपताका उपधान महोत्सव 2027 | अचलगढ़, राजस्थान',
  description:'25 अप्रैल–12 जून 2027 · अचलगढ़, राजस्थान। विजयपताका उपधान महोत्सव की साधना, प्रवेश तारीखें और ऑनलाइन आवेदन। आवास और भोजन निःशुल्क। प्रवेश आयोजक की स्वीकृति से।',
- image:'https://vardhmancreativestudio.com/assets/updhan-video/aerial-03m45s.webp',
+ image:'https://vardhmancreativestudio.com/assets/updhan-video/updhan-share-1200x630.jpg',
  imageAlt:'Vijaypataka Updhan Mahotsav · Achalgarh, Rajasthan · 25 April–12 June 2027',
  organizer:'શ્રી પ્રહલાદ પ્લોટ જૈન યુવક મંડળ, રાજકોટ',
 };
