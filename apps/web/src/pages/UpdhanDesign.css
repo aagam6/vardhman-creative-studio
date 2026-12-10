@@ -119,3 +119,6 @@
 .vp-page { --vp-type-xs: 13px; --vp-type-sm: 15px; --vp-type-body: 17px; --vp-type-lead: 22px; --vp-type-heading: clamp(26px, 3.2vw, 36px); --vp-type-display: clamp(40px, 6vw, 78px); }
 
 .vp-page main a:is([href*="youtube.com"],[href*="maps.app.goo.gl"],[href^="https://wa.me/"]) { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+
+.vp-page :is(main, .vp-hero-copy) { font-size: var(--vp-type-body); }
+.vp-page :lang(gu), .vp-page[lang="gu"] * { line-height: 1.7 !important; }
