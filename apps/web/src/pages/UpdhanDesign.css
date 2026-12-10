@@ -112,3 +112,6 @@
 }
 
 .vp-page[lang="gu"], .vp-page[lang="gu"] *, .vp-page :lang(gu) { line-height: 1.7; }
+
+@font-face { font-family: "Noto Sans Gujarati"; src: url("/assets/updhan-video/noto-sans-gujarati.ttf") format("truetype"); font-weight: 400 700; font-display: swap; unicode-range: U+0A80-0AFF; }
+.vp-page[lang="gu"], .vp-page[lang="gu"] *, .vp-page :lang(gu) { font-family: "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif; }
