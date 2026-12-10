@@ -7,3 +7,8 @@ export const videoStills={
  pillars:frame('pillars-03m52s',232,{hi:'संगमरमर की नक्काशी',en:'Carved marble details',gu:'સંગમરમરની કોતરણી'},{hi:'जिनालय के नक्काशीदार स्तंभ और प्रवेश का दृश्य — video frame 03:52',en:'Carved pillars and entrance of the jinalay — video frame 03:52',gu:'જિનાલયના કોતરણીવાળા સ્તંભો અને પ્રવેશનો દેખાવ — વીડિયો ફ્રેમ 03:52'}),
  mandap:frame('mandap-05m56s',356,{hi:'मंडप के रंग और रेखाएँ',en:'Colours and detail of the mandap',gu:'મંડપના રંગો અને રેખાઓ'},{hi:'मंदिर के रंगीन मंडप और स्तंभों का दृश्य — video frame 05:56',en:'Colourful temple mandap and pillars — video frame 05:56',gu:'મંદિરના રંગીન મંડપ અને સ્તંભોનો દેખાવ — વીડિયો ફ્રેમ 05:56'}),
 };
+
+export function updhanStillSrcSet(src) {
+ return [320, 480, 640, 800, 1200, 1600]
+  .map(width => src.replace(/\.webp$/, `-${width}.webp`) + ` ${width}w`).join(', ');
+}

@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useUpdhanLanguage} from './UpdhanLanguage';
 import {programmeText} from '@/lib/updhanProgramme';
-import {videoStills} from '@/lib/updhanVideoStills';
+import {videoStills,updhanStillSrcSet} from '@/lib/updhanVideoStills';
 
 export function UpdhanStillFigure({still,priority=false,className=''}){
  const {language}=useUpdhanLanguage();const text=value=>programmeText(value,language);
@@ -9,7 +9,7 @@ export function UpdhanStillFigure({still,priority=false,className=''}){
  useEffect(()=>{if(open&&!dialog.current?.open)dialog.current?.showModal();else if(!open&&dialog.current?.open)dialog.current.close();},[open]);
  const enlarge=text({hi:'पूरा चित्र देखें',en:'View full photograph',gu:'સંપૂર્ણ ચિત્ર જુઓ'});
  return <figure className={`vp-still-figure ${className}`}>
-  <button data-updhan-track="gallery_open" type="button" className="vp-still-open" aria-label={`${enlarge}: ${text(still.title)}`} onClick={()=>setOpen(true)}><img src={still.src} width={still.width} height={still.height} alt={text(still.alt)} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/></button>
+  <button data-updhan-track="gallery_open" type="button" className="vp-still-open" aria-label={`${enlarge}: ${text(still.title)}`} onClick={()=>setOpen(true)}><img src={still.src} srcSet={updhanStillSrcSet(still.src)} sizes={priority ? "(max-width: 760px) 88vw, 42vw" : "(max-width: 760px) 88vw, 43vw"} width={still.width} height={still.height} alt={text(still.alt)} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/></button>
   <figcaption><strong>{text(still.title)}</strong></figcaption>
   <dialog ref={dialog} className="vp-still-dialog" aria-label={text(still.title)} onCancel={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setOpen(false);}}><div className="vp-lightbox-header"><h2>{text(still.title)}</h2><button type="button" autoFocus onClick={()=>setOpen(false)}>{text({hi:'बंद करें',en:'Close',gu:'બંધ કરો'})}</button></div><img src={open?still.src:undefined} width={still.width} height={still.height} alt={text(still.alt)}/></dialog>
  </figure>;
