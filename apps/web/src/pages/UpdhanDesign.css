@@ -110,3 +110,5 @@
  .vp-hero-actions { display: flex; flex-direction: column; align-items: stretch; }
  .vp-hero-actions > a { box-sizing: border-box; width: 100%; justify-content: center; }
 }
+
+.vp-page[lang="gu"], .vp-page[lang="gu"] *, .vp-page :lang(gu) { line-height: 1.7; }
