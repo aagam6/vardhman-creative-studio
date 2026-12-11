@@ -1,3 +1,4 @@
+import {updhanWhatsAppHelp} from '@/lib/updhanWhatsAppHelp';
 import {updhanPixel} from '@/lib/updhanPixel';
 import React, { useEffect, useRef, useState } from 'react';
 import { categories, steps, fields, emptyApplication, normalizeApplication, validateApplication, preparePhoto } from '@/lib/updhanRegistration';
@@ -31,7 +32,8 @@ export default function UpdhanRegistration() {
     if (Object.keys(next).length) { trackUpdhan('updhan_form_error',{issue_kind:'validation',step:step+1,error_count:Math.min(40,Object.keys(next).length)}); requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus()); return false; } return true;
   }
   async function upload(event) {
-    const file = event.target.files[0], version = ++photoVersion.current; if (!file) return;
+    const file = event.target.files[0]; if (!file) return;
+    const version = ++photoVersion.current;
     setPhotoBusy(true);
     try { const prepared = await preparePhoto(file); if (version === photoVersion.current) { setPhoto(prepared); setErrors(e => ({ ...e, photo: undefined })); } }
     catch (error) { if (version === photoVersion.current) {setErrors(e => ({ ...e, photo: error.message }));trackUpdhan('updhan_form_error',{issue_kind:error.code||'photo_decode',step:step+1,error_count:1});} }
@@ -82,7 +84,7 @@ export default function UpdhanRegistration() {
       {step === 4 && <><p>भेजने से पहले सारी जानकारी जाँच लें।</p>{preview && <img className="ur-review-photo" src={preview} alt="અરજદારનો ફોટો" />}{steps.slice(0,4).map((label,i) => <section className="ur-review" key={label}><h4>{label} <button type="button" disabled={busy} onClick={() => setStep(i)}>સુધારો</button></h4><dl>{fields.filter(([name, , s]) => s === i && name !== 'country').map(([name,title]) => <div key={name}><dt>{title}</dt><dd data-updhan-original>{data[name] || '—'}</dd></div>)}{i === 0 && <div><dt>લિંગ</dt><dd>{data.gender === 'male' ? 'પુરુષ' : 'સ્ત્રી'}</dd></div>}{i === 1 && <div><dt>WhatsApp દેશ કોડ</dt><dd>{data.code === 'other' ? data.customCode : data.code}</dd></div>}{i === 2 && <div><dt>ઉપધાન</dt><dd>{data.category} · {formatProgrammeDate(updhanSchedule[categories.indexOf(data.category)].start,language)}{updhanSchedule[categories.indexOf(data.category)].end?' — '+formatProgrammeDate(updhanSchedule[categories.indexOf(data.category)].end,language):''}</dd></div>}{i === 3 && <><div><dt>સાથી</dt><dd data-updhan-original>{data.companions.map(c => `${c.name} (${c.number || '—'})`).join(', ') || '—'}</dd></div><div><dt>સંમતિ</dt><dd>मैंने ऊपर दी गई जानकारी के उपयोग की सूचना पढ़ी है। *</dd></div></>}</dl></section>)}</>}
       {step === 4 && <aside className="ur-notice">
         <p>{language === 'gu' ? 'ફોર્મ ભરવામાં મુશ્કેલી છે? અમને જણાવો.' : language === 'en' ? 'Need help with the form? Let us know.' : 'फॉर्म में दिक्कत? हमें बताइए।'}</p>
-        <a href="tel:+919727714008">{language === 'gu' ? 'સહાય: આશિષભાઈ ઉદાણી' : language === 'en' ? 'Help: Ashishbhai Udani' : 'सहायता: आशीषभाई उदाणी'} · +91 97277 14008</a><a data-updhan-track="contact_whatsapp" href="https://wa.me/919727714008">WhatsApp</a>
+        <a href="tel:+919727714008">{language === 'gu' ? 'સહાય: આશિષભાઈ ઉદાણી' : language === 'en' ? 'Help: Ashishbhai Udani' : 'सहायता: आशीषभाई उदाणी'} · +91 97277 14008</a><a data-updhan-track="contact_whatsapp" href={updhanWhatsAppHelp(language)}>WhatsApp</a>
       </aside>}
       <div className="ur-actions">{step > 0 && <button type="button" disabled={busy} onClick={() => {setErrors({});setStep(layout==='sheet'?0:step-1);}}>પાછળ</button>}<button className="ur-primary" disabled={busy || photoBusy} type="submit">{busy ? 'પ્રક્રિયા ચાલુ…' : step === 4 ? 'आवेदन भेजें' : sheet ? (language==='en'?'Review application →':language==='gu'?'અરજી તપાસો →':'जानकारी की समीक्षा करें →') : 'આગળ વધો →'}</button></div>
     </form>

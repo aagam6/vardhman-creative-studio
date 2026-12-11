@@ -154,3 +154,14 @@
   text-align: center;
   white-space: normal;
 }
+
+.vp-page .vp-hero-actions { gap: 12px; }
+.vp-page .vp-hero-actions > .vp-btn {
+  min-height: 52px;
+  padding-inline: 18px;
+  font-weight: 700;
+}
+.vp-page .vp-hero-actions > .vp-btn-outline { background: #fffdf6; color: #1b4332; }
+.vp-hero-actions > a::after { content: "↗" / ""; margin-inline-start: 10px; }
+.vp-hero-actions > a[href="#gallery"]::after { content: "↓" / ""; }
+.vp-hero-actions > a:focus-visible { outline: 3px solid #9a6c28; outline-offset: 3px; }
