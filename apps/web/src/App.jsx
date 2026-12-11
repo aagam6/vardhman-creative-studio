@@ -7,6 +7,7 @@ import WebsiteAnalytics from '@/components/WebsiteAnalytics.jsx';
 const UpdhanPage=lazy(()=>import('@/pages/UpdhanPage.jsx'));
 const UpdhanRegistrationPage=lazy(()=>import('@/pages/UpdhanRegistrationPage.jsx'));
 const UpdhanManagement=lazy(()=>import('@/pages/UpdhanManagement.jsx'));
+const BriefChecklistPage = lazy(() => import('@/pages/BriefChecklistPage.jsx'));
 const HomePage = lazy(() => import('@/pages/HomePage.jsx'));
 const AboutPage = lazy(() => import('@/pages/AboutPage.jsx'));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage.jsx'));
@@ -54,6 +55,7 @@ function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/services" element={<ServicesPage />} />
+                    <Route path="/project-brief-checklist" element={<BriefChecklistPage />} />
                     <Route path="/param-vir-chakra" element={<ParamVirChakraPage />} />
                     <Route path="/500-akhand-ayambil-vijayollas" element={<AyambilPage />} />
                     <Route path="/admin/ayambil" element={<AyambilAdminPage />} />
