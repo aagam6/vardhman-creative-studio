@@ -12,3 +12,29 @@
 .vp-form-page .ur-layout-switch button[aria-pressed=false] {
   color: #5a6455;
 }
+
+.vp-form-page .vp-application-layout {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 1760px);
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(18px, 2.5vw, 44px) clamp(12px, 3vw, 48px) 64px;
+  gap: clamp(16px, 2vw, 28px);
+}
+.vp-form-page .vp-application-layout > * {
+  min-width: 0;
+  margin: 0;
+}
+.vp-form-page .vp-paper-copy {
+  padding: clamp(22px, 3vw, 52px);
+}
+.vp-form-page .vp-paper-intro h1 {
+  max-width: 25ch;
+}
+.vp-form-page .vp-paper-intro figure img {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
