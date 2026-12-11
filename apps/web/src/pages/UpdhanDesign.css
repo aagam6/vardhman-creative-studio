@@ -122,3 +122,18 @@
 
 .vp-page :is(main, .vp-hero-copy) { font-size: var(--vp-type-body); }
 .vp-page :lang(gu), .vp-page[lang="gu"] * { line-height: 1.7 !important; }
+
+.vp-page a.vp-whatsapp-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: #1856a8;
+  border-color: #1856a8;
+  color: #fff;
+  text-decoration: none;
+}
+.vp-page a.vp-whatsapp-help:hover { background: #134682; }
+.vp-page .vp-hero-actions { flex-wrap: wrap; }
+.vp-page .vp-event-strip > div { min-width: 0; }
+.vp-page .vp-event-strip .vp-strip-place { align-self: center; }

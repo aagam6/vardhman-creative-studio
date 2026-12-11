@@ -24,11 +24,15 @@ export default function UpdhanBrochure({showContacts = false}) {
   const [heading, deadline, date, deposit, terms, download, contactHeading] = copy[language];
   return <section className="vp-brochure vp-section" lang={language}>
     <h2>{heading}</h2>
+    <div className="vp-brochure-summary">
     <div className="vp-booking-note"><strong>{deposit}</strong><p>{terms}</p></div>
+    <div className="vp-brochure-deadline">
     <dl>
       <div><dt>{deadline}</dt><dd><time dateTime="2027-02-20">{date}</time></dd></div>
     </dl>
     <a className="vp-btn vp-btn-outline" href="/vijaypataka-updhan-2027-brochure.pdf" download>{download}</a>
+    </div>
+    </div>
     {showContacts && <details>
       <summary>{contactHeading}</summary>
       <div className="vp-brochure-contacts" lang="hi">

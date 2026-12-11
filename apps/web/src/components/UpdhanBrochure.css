@@ -17,3 +17,25 @@
 .vp-brochure-contacts { align-items: start; }
 .vp-brochure-contacts > div { border: 1px solid #ded9c8; }
 .vp-brochure-contacts h3 { font-weight: 700; }
+
+.vp-page .vp-brochure-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.vp-brochure-deadline {
+  padding: 14px 16px;
+  border: 1px solid #ddd3ba;
+  border-radius: 8px;
+}
+.vp-brochure-deadline dl { margin: 0 0 12px; }
+.vp-form-page main.vp-application-layout > section.vp-brochure {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 36px);
+}
+@media (max-width: 680px) {
+  .vp-page .vp-brochure-summary { grid-template-columns: minmax(0, 1fr); }
+}
