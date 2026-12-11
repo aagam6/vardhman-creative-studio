@@ -138,14 +138,19 @@
 .vp-page .vp-event-strip > div { min-width: 0; }
 .vp-page .vp-event-strip .vp-strip-place { align-self: center; }
 
-.vp-page .vp-date-pair {
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
-}
-.vp-date-pair > div { display: grid; gap: 4px; padding: 10px clamp(10px, 1.4vw, 20px); }
-.vp-date-pair > div + div { border-inline-start: 1px solid #d5dfd2; }
-.vp-date-pair time { font-size: var(--vp-type-body); font-weight: 700; }
-.vp-page .vp-date-pair small { margin: 0; }
 .vp-hero-location small { display: block; font-size: var(--vp-type-body); font-weight: 500; }
+
+.vp-page .vp-hero-actions {
+  align-items: stretch;
+  gap: 10px;
+}
+.vp-page .vp-hero-actions > .vp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: center;
+  white-space: normal;
+}
