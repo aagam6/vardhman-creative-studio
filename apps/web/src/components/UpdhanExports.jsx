@@ -6,21 +6,21 @@ export default function UpdhanExports({api,selection,filters,total,detail,disabl
  async function run(format,scope){
   if(running)return;
   const expected=scope==='single'?1:scope==='selected'?selection.length:total;
-  if(!expected||expected>500){setProgress('एक बार में 1–500 आवेदन export करें। Filters से सूची छोटी करें।');return;}
+  if(!expected||expected>500){setProgress('Export 1–500 applications at a time. Use filters to narrow the list.');return;}
   setPending(null);
-  setRunning(true);setProgress('Export तैयार हो रहा है…');let mount;
+  setRunning(true);setProgress('Preparing export…');let mount;
   try{
    let ids=scope==='single'?[detail.id]:[...selection];
    if(scope==='filtered'){
     ids=[];for(let page=1;ids.length<expected;page++){
      const batch=await api.list({...filters,page});
-     if(batch.total!==expected)throw Error('सूची बदल गई है। Refresh करके फिर export करें।');
+     if(batch.total!==expected)throw Error('The list changed. Refresh and try the export again.');
      ids.push(...batch.items.map(r=>r.id));if(!batch.items.length)break;
     }
-    if(new Set(ids).size!==expected)throw Error('सूची बदल गई है। Refresh करके फिर export करें।');
+    if(new Set(ids).size!==expected)throw Error('The list changed. Refresh and try the export again.');
    }
    const records=[];
-   for(let i=0;i<ids.length;i+=25){const batch=await api.exportBatch(ids.slice(i,i+25));records.push(...batch.items);setProgress(`${records.length}/${ids.length} आवेदन पढ़े गए`);}
+   for(let i=0;i<ids.length;i+=25){const batch=await api.exportBatch(ids.slice(i,i+25));records.push(...batch.items);setProgress(`${records.length}/${ids.length} applications loaded`);}
    const stamp=new Date().toISOString().slice(0,10),filename=scope==='single'?records[0].reference:`Updhan-${stamp}-${records.length}`;
    if(format==='excel'){
     const XLSX=await import('xlsx');const sheet=XLSX.utils.json_to_sheet(records.map(exportRecord));
@@ -45,19 +45,19 @@ export default function UpdhanExports({api,selection,filters,total,detail,disabl
       const subtitle=document.createElement('p');subtitle.textContent=`अचलगढ़, राजस्थान · ${r.reference} · ${r.status}`;mount.append(subtitle);const dates=document.createElement('p');dates.textContent='प्रथम प्रवेश: 25 अप्रैल 2027 · मालारोपण: 12 जून 2027, शनिवार';dates.style.fontSize='13px';mount.append(dates);
      };
      header();
-     if(!r.photo?.base64)throw Error(`${r.reference}: फोटो उपलब्ध नहीं है। PDF नहीं बनाया गया।`);
+     if(!r.photo?.base64)throw Error(`${r.reference}: Photo unavailable. PDF was not generated.`);
      const image=document.createElement('img');image.src=`data:image/jpeg;base64,${r.photo.base64}`;image.style.cssText='width:144px;height:180px;object-fit:contain;display:block;margin:0 0 18px';await image.decode();mount.append(image);
      const rows=[...Object.entries(exportRecord(r)),['नोट / Note','आवेदन प्राप्ति प्रवेश की स्वीकृति नहीं है। Restricted health details are excluded.']];
      for(const [label,value] of rows){
       const row=document.createElement('div');row.style.cssText='border-bottom:1px solid #d6e1db;padding:9px 0;overflow-wrap:anywhere;line-height:1.6';const strong=document.createElement('strong');strong.textContent=label+': ';row.append(strong,document.createTextNode(value||'—'));mount.append(row);
       if(mount.scrollHeight>1080){row.remove();await savePage();header();mount.append(row);}
      }
-     await savePage();setProgress(`${i+1}/${records.length} PDF forms तैयार`);
+     await savePage();setProgress(`${i+1}/${records.length} PDF forms ready`);
     }
     pdf.save(filename+'.pdf');
    }
-   setProgress(`${records.length} आवेदन export हुए। Health details शामिल नहीं हैं।`);
+   setProgress(`${records.length} applications exported. Health details are excluded.`);
   }catch(error){setProgress(exportFailure(error));}finally{mount?.remove();setRunning(false);}
  }
- return <section className="um-panel"><h2>फॉर्म Export / Excel & PDF</h2><p>Excel में सभी सामान्य विवरण। PDF में भरा हुआ फॉर्म और फोटो। निजी health details शामिल नहीं हैं। All filtered में सभी pages शामिल हैं (अधिकतम 500)।</p><div className="um-tools">{['excel','pdf'].map(format=><React.Fragment key={format}><button disabled={disabled||running||!detail} onClick={()=>setPending({format,scope:'single',count:1})}>यह फॉर्म · {format.toUpperCase()}</button><button disabled={disabled||running||!selection.length} onClick={()=>setPending({format,scope:'selected',count:selection.length})}>Selected ({selection.length}) · {format.toUpperCase()}</button><button disabled={disabled||running||!total||total>500} onClick={()=>setPending({format,scope:'filtered',count:total})}>All filtered ({total}) · {format.toUpperCase()}</button></React.Fragment>)}</div>{pending&&<div className="um-export-confirm"><p>{pending.count} आवेदन · {pending.format.toUpperCase()} · निजी जानकारी केवल अधिकृत उपयोग के लिए रखें।</p><button disabled={running} onClick={()=>run(pending.format,pending.scope)}>Download export</button><button onClick={()=>setPending(null)}>Cancel</button></div>}<p role="status" aria-live="polite">{progress}</p></section>;
+ return <section className="um-panel"><h2>Export applications</h2><p>Excel includes standard application details. PDF includes the completed form and photo. Health details are excluded. All filtered includes up to 500 applications across pages.</p><div className="um-tools">{['excel','pdf'].map(format=><React.Fragment key={format}><button disabled={disabled||running||!detail} onClick={()=>setPending({format,scope:'single',count:1})}>This application · {format.toUpperCase()}</button><button disabled={disabled||running||!selection.length} onClick={()=>setPending({format,scope:'selected',count:selection.length})}>Selected ({selection.length}) · {format.toUpperCase()}</button><button disabled={disabled||running||!total||total>500} onClick={()=>setPending({format,scope:'filtered',count:total})}>All filtered ({total}) · {format.toUpperCase()}</button></React.Fragment>)}</div>{pending&&<div className="um-export-confirm"><p>{pending.count} applications · {pending.format.toUpperCase()} · Keep private information for authorized use only.</p><button disabled={running} onClick={()=>run(pending.format,pending.scope)}>Download export</button><button onClick={()=>setPending(null)}>Cancel</button></div>}<p role="status" aria-live="polite">{progress}</p></section>;
 }
