@@ -184,3 +184,8 @@
   .vp-page .vp-event-strip { gap: 8px; padding: 12px; }
   .vp-page .vp-event-strip > div { padding: 10px 12px; }
 }
+
+.vp-page[lang="en"],
+.vp-page[lang="en"] :is(h1,h2,h3,h4,.vp-brand,.vp-btn,.ur-paper-form) {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
