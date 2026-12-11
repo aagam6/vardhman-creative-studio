@@ -10,3 +10,10 @@
 .vp-brochure-contacts ul { list-style: none; padding: 0; margin: .25rem 0 0; }
 .vp-brochure-contacts li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .5rem; }
 .vp-brochure-contacts a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; }
+
+.vp-booking-note { background: #e9f2eb; border-inline-start: 4px solid #1b4332; border-radius: 8px; padding: 14px 16px; }
+.vp-booking-note strong { display: block; }
+.vp-booking-note p { margin: .35rem 0 0; }
+.vp-brochure-contacts { align-items: start; }
+.vp-brochure-contacts > div { border: 1px solid #ded9c8; }
+.vp-brochure-contacts h3 { font-weight: 700; }

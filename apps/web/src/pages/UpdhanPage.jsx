@@ -12,6 +12,12 @@ import {videoStills} from '@/lib/updhanVideoStills';
 import {updhanApplicationPath} from '@/lib/updhanMarketing';
 import {UpdhanLanguageProvider,UpdhanLanguageButtons,useUpdhanLanguage,localizeUpdhanTree} from '@/components/UpdhanLanguage';
 
+const organizer = {
+  hi: ['आयोजक', 'श्री प्रह्लाद प्लॉट जैन युवक मंडल', 'राजकोट'],
+  gu: ['આયોજક', 'શ્રી પ્રહલાદ પ્લોટ જૈન યુવક મંડળ', 'રાજકોટ'],
+  en: ['Organizer', 'Shri Prahlad Plot Jain Yuvak Mandal', 'Rajkot'],
+};
+
 const canonical = 'https://vardhmancreativestudio.com/vijaypataka-updhan-mahotsav';
 const startDate = Date.parse('2027-04-25T00:00:00+05:30');
 const endDate = Date.parse('2027-06-13T00:00:00+05:30');
@@ -85,7 +91,7 @@ function UpdhanPageContent() {
         <section id="faq" className="vp-section vp-faq"><div><p className="vp-kicker">आपके प्रश्न</p><h2>कार्यक्रम से पहले<br /><em>ये बातें जान लें।</em></h2><p>आपके सवालों के आसान जवाब।</p></div><div className="vp-faq-list">{visibleFaqs.map(([question, answer]) => <details key={question}><summary data-updhan-track="faq_open">{question}</summary><p>{answer}</p></details>)}</div></section>
         <UpdhanBrochure showContacts />
         <section className="vp-patrons vp-section"><div><h2 className="vp-kicker">लाभार्थी</h2><p>श्रीमती सज्जनबेन नगीनचंद्र कोठारी</p><p>शिल्पाबेन विजयभाई कोठारी</p><p>आर्यमन · अभिश्री कोठारी</p><div className="vp-patron-companies"><span>विजी फाइनेंस लिमिटेड</span><p>श्री विजयभाई नगीनचंद कोठारी<br />चैरिटेबल ट्रस्ट, इंदौर</p></div></div><div><div className="vp-inviter"><p className="vp-kicker">निमंत्रक</p><p>श्रीमंत शेठ श्री अचलसीजी अमरसींजी जैन श्वे. पेढी, अचलगढ़ (ता. आबू, राजस्थान)</p></div></div></section>
-        <section className="vp-section vp-organizer"><p className="vp-kicker">आयोजक</p><h2>શ્રી પ્રહલાદ પ્લોટ જૈન યુવક મંડળ</h2><p>રાજકોટ</p></section><section className="vp-closing"><p>कुछ यात्राएँ तस्वीरों में नहीं रहतीं…</p><h2>वो… <em>जीवन में</em> रह जाती हैं।</h2><a href="#top" aria-label="पेज के आरंभ पर जाएँ">ऊपर जाएँ</a></section>
+        <section className="vp-section vp-organizer" data-updhan-original lang={language}><p className="vp-kicker">{organizer[language][0]}</p><h2>{organizer[language][1]}</h2><p>{organizer[language][2]}</p></section><section className="vp-closing"><p>कुछ यात्राएँ तस्वीरों में नहीं रहतीं…</p><h2>वो… <em>जीवन में</em> रह जाती हैं।</h2><a href="#top" aria-label="पेज के आरंभ पर जाएँ">ऊपर जाएँ</a></section>
       </main>
       <UpdhanMeasurement />
       <footer className="vp-footer"><a className="vp-brand" href="#top"><span>विजयपताका<small>उपधान महोत्सव · 2027</small></span></a><p>अचलगढ़, राजस्थान<br />25 अप्रैल — 12 जून 2027</p><a href="/">प्रस्तुति: Vardhman Creative Studio </a></footer>
