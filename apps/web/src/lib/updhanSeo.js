@@ -1,3 +1,5 @@
+import { getYoutubeEmbedUrl, updhanConfig } from './updhanConfig.js';
+
 export const updhanRegistrationSeo = {
  title: 'आवेदन फॉर्म | विजयपताका उपधान महोत्सव 2027',
  description: 'विजयपताका उपधान महोत्सव 2027 के लिए ऑनलाइन आवेदन करें। फोटो और संपर्क विवरण तैयार रखें। आवेदन की अंतिम तारीख 20 फ़रवरी 2027 है। प्रवेश आयोजक की मंज़ूरी से होगा।',
@@ -16,7 +18,21 @@ export const updhanAnswerFaqs=[
  ['फॉर्म भरने के बाद क्या होगा?','आपको पंजीकरण नंबर मिलेगा। टीम आवेदन की समीक्षा करेगी और प्रवेश की सूचना अलग से देगी।'],
  ['जानकारी के लिए किससे बात करें?','आशीषभाई उदाणी · +91 97277 14008'],
 ];
+const officialVideoId = 'LbMGhPAhQ3s';
+const officialVideoEmbed = getYoutubeEmbedUrl(updhanConfig.youtubeUrl);
+const officialVideoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': updhanSeo.url + '#video',
+  name: 'विजयपताका उपधान महोत्सव 2027 · महोत्सव का वीडियो',
+  description: 'अचलगढ़, राजस्थान में विजयपताका उपधान महोत्सव 2027 का वीडियो।',
+  thumbnailUrl: ['https://i.ytimg.com/vi/' + officialVideoId + '/hqdefault.jpg'],
+  uploadDate: '2026-12-07T04:46:56-08:00',
+  embedUrl: officialVideoEmbed,
+};
+
 export function updhanSchemas(){return[
+ ...(officialVideoEmbed.endsWith('/' + officialVideoId) ? [officialVideoSchema] : []),
  {'@context':'https://schema.org','@type':'Event','@id':updhanSeo.url+'#event',name:'विजयपताका – उपधान महोत्सव 2027',url:updhanSeo.url,description:updhanSeo.description,startDate:'2027-04-25',endDate:'2027-06-12',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',inLanguage:['hi','gu','en'],image:[updhanSeo.image],organizer:{'@type':'Organization',name:updhanSeo.organizer},location:{'@type':'Place',name:'अचलगढ़, राजस्थान',hasMap:'https://maps.app.goo.gl/JGXG1nPSfkm47vMLA',address:{'@type':'PostalAddress',addressLocality:'Achalgarh',addressRegion:'Rajasthan',addressCountry:'IN'}}},
  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:updhanAnswerFaqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Vardhman Creative Studio',item:'https://vardhmancreativestudio.com/'},{'@type':'ListItem',position:2,name:'विजयपताका उपधान महोत्सव',item:updhanSeo.url}]},
