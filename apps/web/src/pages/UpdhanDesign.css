@@ -128,12 +128,12 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: #1856a8;
-  border-color: #1856a8;
-  color: #fff;
+  background: #e2f1e6;
+  border-color: #a5c6ac;
+  color: #164832;
   text-decoration: none;
 }
-.vp-page a.vp-whatsapp-help:hover { background: #134682; }
+.vp-page a.vp-whatsapp-help:hover { background: #cfe8d6; }
 .vp-page .vp-hero-actions { flex-wrap: wrap; }
 .vp-page .vp-event-strip > div { min-width: 0; }
 .vp-page .vp-event-strip .vp-strip-place { align-self: center; }
@@ -162,6 +162,25 @@
   font-weight: 700;
 }
 .vp-page .vp-hero-actions > .vp-btn-outline { background: #fffdf6; color: #1b4332; }
-.vp-hero-actions > a::after { content: "↗" / ""; margin-inline-start: 10px; }
-.vp-hero-actions > a[href="#gallery"]::after { content: "↓" / ""; }
 .vp-hero-actions > a:focus-visible { outline: 3px solid #9a6c28; outline-offset: 3px; }
+
+.vp-page .vp-event-strip {
+  align-items: stretch;
+  background: #eef3ea;
+  gap: 12px;
+  padding-block: 16px;
+}
+.vp-page .vp-event-strip > div {
+  padding: 12px 16px;
+  background: #fbfcf7;
+  border: 1px solid #d6dfd1;
+  border-radius: 8px;
+}
+.vp-page .vp-event-strip .vp-strip-place {
+  align-self: stretch;
+}
+.vp-event-strip .vp-strip-place > strong { display: block; }
+@media (max-width: 480px) {
+  .vp-page .vp-event-strip { gap: 8px; padding: 12px; }
+  .vp-page .vp-event-strip > div { padding: 10px 12px; }
+}
