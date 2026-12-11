@@ -11,8 +11,14 @@ test('identity wrapper rejects writes and unrelated reads before reaching shared
  for(const sql of ['UPDATE ayambil_admins SET enabled=FALSE','SELECT * FROM ayambil_bookings','DELETE FROM updhan_applications'])assert.throws(()=>reader.execute(sql,[]));assert.equal(calls.length,1);
 });
 test('explicit shared-principal preflight still enforces database engine and complete schema',async()=>{
- const pool={query:async sql=>sql.includes('VERSION')?[[{name:'u531246927_vcs',version:'11.8.9-MariaDB-log'}]]:[[{name:'u531246927_vcs'}]],execute:async()=>[updhanTables.map(name=>({name}))]};
+ let version='11.8.9-MariaDB-log';
+ const pool={query:async sql=>sql.includes('VERSION')?[[{name:'u531246927_vcs',version}]]:[[{name:'u531246927_vcs'}]],execute:async()=>[updhanTables.map(name=>({name}))]};
  assert.equal((await verifyUpdhanRuntime({pool,identityPool:pool,databaseName:'u531246927_vcs',sharedPrincipal:true})).ready,true);
+ version='12.3.4-MariaDB-log';
+ assert.equal((await verifyUpdhanRuntime({pool,identityPool:pool,databaseName:'u531246927_vcs',sharedPrincipal:true})).engine,version);
+ version='13.0.0-MariaDB';
+ await assert.rejects(verifyUpdhanRuntime({pool,identityPool:pool,databaseName:'u531246927_vcs',sharedPrincipal:true}),/mismatch/);
+ version='12.3.4-MariaDB-log';
  await assert.rejects(verifyUpdhanRuntime({pool,identityPool:pool,databaseName:'wrong',sharedPrincipal:true}),/mismatch/);
  await assert.rejects(verifyUpdhanRuntime({pool:{...pool,execute:async()=>[[]]},identityPool:pool,databaseName:'u531246927_vcs',sharedPrincipal:true}),/schema/);
 });
