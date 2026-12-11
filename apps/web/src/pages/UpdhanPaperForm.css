@@ -38,3 +38,8 @@
   inset: 0;
   min-height: 0;
 }
+
+.vp-form-page .vp-application-layout > .vp-brochure {
+  width: 100%;
+  max-width: none;
+}
