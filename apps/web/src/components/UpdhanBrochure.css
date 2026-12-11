@@ -1,0 +1,12 @@
+.vp-brochure { padding: clamp(18px, 4vw, 36px); background: #f9f8f3; color: #1b4332; border: 1px solid #d9cbaa; border-radius: 16px; }
+.vp-brochure h2 { margin: 0 0 1rem; }
+.vp-brochure dl, .vp-brochure-contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; }
+.vp-brochure dt, .vp-brochure summary { font-weight: 700; }
+.vp-brochure dd { margin: .25rem 0 0; }
+.vp-brochure details { margin-top: 1rem; border-top: 1px solid #d9cbaa; }
+.vp-brochure summary { padding: .85rem 0; cursor: pointer; }
+.vp-brochure-contacts > div { background: white; border-radius: 8px; padding: .75rem; }
+.vp-brochure-contacts h3 { margin: 0; }
+.vp-brochure-contacts ul { list-style: none; padding: 0; margin: .25rem 0 0; }
+.vp-brochure-contacts li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .5rem; }
+.vp-brochure-contacts a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; }
