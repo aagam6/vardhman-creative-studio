@@ -2,7 +2,7 @@
 // deliberately do not pass through this canonicalization middleware.
 export function publicSeo(req, res, next) {
   if (!['GET', 'HEAD'].includes(req.method)) return next();
-  const paths = new Set(['/', '/about', '/services', '/param-vir-chakra', '/privacy', '/privacy-policy', '/terms', '/500-akhand-ayambil-vijayollas', '/500-akhand-ayambil-vijayollas/manan-sanghvi', '/500-akhand-ayambil-vijayollas/sairam-dave']);
+  const paths = new Set(['/', '/about', '/services', '/project-brief-checklist', '/param-vir-chakra', '/privacy', '/privacy-policy', '/terms', '/500-akhand-ayambil-vijayollas', '/500-akhand-ayambil-vijayollas/manan-sanghvi', '/500-akhand-ayambil-vijayollas/sairam-dave']);
   const url = new URL(req.originalUrl, 'https://vardhmancreativestudio.com');
   const legacySearch = url.pathname === '/search' || (url.pathname === '/' && url.searchParams.has('s'));
   const path = legacySearch ? '/' : url.pathname.replace(/\/+$/, '') || '/';
