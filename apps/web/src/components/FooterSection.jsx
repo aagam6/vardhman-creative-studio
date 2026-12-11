@@ -102,7 +102,8 @@ const FooterSection = () => {
 								&copy; {currentYear} Vardhman Creative Studio. All rights reserved.
 							</p>
 
-							<div className="flex gap-8">
+							<div className="flex flex-wrap gap-6">
+                                <Link to="/project-brief-checklist" className="hover:text-primary transition-colors">Project brief checklist</Link>
 
 								<Link
 									to="/privacy"

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import AgencySeo from '@/components/AgencySeo.jsx';
 import { motion } from 'framer-motion';
 import { Sparkles, Trophy, Eye, Target } from 'lucide-react';
 import PageTransition from '@/components/PageTransition.jsx';
@@ -28,13 +28,7 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <div className="min-h-screen bg-background text-foreground selection:bg-purple-500/30 selection:text-purple-200">
-        <Helmet>
-          <title>About Us | Vardhman Creative Studio</title>
-          <meta 
-            name="description" 
-            content="Learn more about Vardhman Creative Studio. We are a creative team based in Ahmedabad dedicated to producing cinematic visual campaigns and designs." 
-          />
-        </Helmet>
+        <AgencySeo path="/about" />
 
         <AgencyNavbar />
 

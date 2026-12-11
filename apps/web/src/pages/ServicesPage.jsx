@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import AgencySeo from '@/components/AgencySeo.jsx';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Film, Sparkles, Palette, ArrowRight, Settings } from 'lucide-react';
@@ -42,13 +42,7 @@ export default function ServicesPage() {
   return (
     <PageTransition>
       <div className="min-h-screen bg-background text-foreground selection:bg-purple-500/30 selection:text-purple-200">
-        <Helmet>
-          <title>Our Services | Vardhman Creative Studio</title>
-          <meta 
-            name="description" 
-            content="Explore the premium creative and design services offered by Vardhman Creative Studio. We offer video production, graphic design, web development, and digital marketing." 
-          />
-        </Helmet>
+        <AgencySeo path="/services" />
 
         <AgencyNavbar />
 

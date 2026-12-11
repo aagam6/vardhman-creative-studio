@@ -176,6 +176,9 @@ export function createApp({updhanRouter,leadRouter,legacyLeadRouter,store,config
   });
   app.get(['/aryavart-ka-gaurav','/aryavart-ka-gaurav/index.html'],(req,res)=>res.sendFile('aryavart-ka-gaurav/index.html',{root:staticDirectory}));
   for(const route of ['/500-akhand-ayambil-vijayollas','/500-akhand-ayambil-vijayollas/manan-sanghvi','/500-akhand-ayambil-vijayollas/sairam-dave']) app.get(route,(req,res)=>res.sendFile(route.slice(1)+'/index.html',{root:staticDirectory}));
+  // Serve agency metadata without a directory redirect at the hosting edge.
+  for(const route of ['/about','/services','/project-brief-checklist']) app.get([route,route+'/index.html'],(req,res)=>res.sendFile(route.slice(1)+'/index.html',{root:staticDirectory}));
+  app.get(['/privacy','/privacy-policy','/terms','/param-vir-chakra'],(req,res)=>res.sendFile('spa.html',{root:staticDirectory}));
   app.use(express.static(staticDirectory,{index:false}));
   app.get('/{*path}',(req,res)=>res.sendFile('index.html',{root:staticDirectory}));
   return app;
