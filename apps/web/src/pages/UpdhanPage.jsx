@@ -36,6 +36,7 @@ function getCountdown(now) {
 export default function UpdhanPage(){return <UpdhanLanguageProvider><UpdhanPageContent /></UpdhanLanguageProvider>;}
 function UpdhanPageContent() {
   const {language,t}=useUpdhanLanguage();
+  const mountAbu = {hi:"माउंट आबू, राजस्थान",gu:"માઉન્ટ આબુ, રાજસ્થાન",en:"Mount Abu, Rajasthan"}[language];
   const applicationPath=updhanApplicationPath(window.location.href);
   const [menuOpen, setMenuOpen] = useState(false);
   const [now, setNow] = useState(Date.now());
@@ -71,10 +72,10 @@ function UpdhanPageContent() {
       </header>
       <main id="main">
         <section className="vp-hero" id="top" ref={hero}>
-          <div className="vp-hero-copy"><p className="vp-kicker"><span />शिखर से भीतर की ओर…</p><h1>विजयपताका<small>उपधान महोत्सव</small></h1><p className="vp-hero-date">25 अप्रैल — 12 जून 2027<small>रविवार प्रथम प्रवेश · शनिवार मालारोपण</small></p><div className="vp-hero-location">अचलगढ़, राजस्थान</div><div className="vp-hero-actions"><Link data-updhan-track="hero_apply" to={applicationPath} className="vp-btn">आवेदन फॉर्म देखें</Link><a data-updhan-track="darshan" href="#gallery" className="vp-text-link">तीर्थ दर्शन</a><a className="vp-btn vp-whatsapp-help" data-updhan-track="contact_whatsapp" href="https://wa.me/919727714008">{language === "gu" ? "WhatsApp સહાય" : language === "en" ? "WhatsApp Help" : "WhatsApp सहायता"}</a></div></div>
+          <div className="vp-hero-copy"><p className="vp-kicker"><span />शिखर से भीतर की ओर…</p><h1>विजयपताका<small>उपधान महोत्सव</small></h1><div className="vp-hero-date vp-date-pair"><div><small>प्रथम प्रवेश</small><time dateTime="2027-04-25">25 अप्रैल 2027</time><small>रविवार</small></div><div><small>मालारोपण</small><time dateTime="2027-06-12">12 जून 2027</time><small>शनिवार</small></div></div><div className="vp-hero-location">अचलगढ़<small data-updhan-original>{mountAbu}</small></div><div className="vp-hero-actions"><Link data-updhan-track="hero_apply" to={applicationPath} className="vp-btn">आवेदन फॉर्म देखें</Link><a data-updhan-track="darshan" href="#gallery" className="vp-text-link">तीर्थ दर्शन</a><a className="vp-btn vp-whatsapp-help" data-updhan-track="contact_whatsapp" href="https://wa.me/919727714008">{language === "gu" ? "WhatsApp સહાય" : language === "en" ? "WhatsApp Help" : "WhatsApp सहायता"}</a></div></div>
           <UpdhanStillFigure still={videoStills.aerial} priority className="vp-hero-art" />
         </section>
-        <section className="vp-event-strip" aria-label="तिथि और स्थान"><div><span className="vp-strip-label">उपधान की शुरुआत</span><strong>25 अप्रैल <span>2027</span></strong><small>रविवार</small></div><span className="vp-strip-rule" aria-hidden="true" /><div><span className="vp-strip-label">मालारोपण</span><strong>12 जून <span>2027</span></strong><small>शनिवार</small></div><div className="vp-strip-place"><span>अचलगढ़<small>राजस्थान</small></span></div></section>
+        <section className="vp-event-strip" aria-label="तिथि और स्थान"><div><span className="vp-strip-label">उपधान की शुरुआत</span><strong>25 अप्रैल <span>2027</span></strong><small>रविवार</small></div><span className="vp-strip-rule" aria-hidden="true" /><div><span className="vp-strip-label">मालारोपण</span><strong>12 जून <span>2027</span></strong><small>शनिवार</small></div><div className="vp-strip-place"><span>अचलगढ़<small data-updhan-original>{mountAbu}</small></span></div></section>
         <UpdhanTrailer />
         <section className="vp-benefactor-top vp-section"><h2 className="vp-kicker">संपूर्ण लाभार्थी</h2><p>श्रीमती सज्जनबेन नगीनचंद्र कोठारी</p><p>शिल्पाबेन विजयभाई कोठारी</p><p>आर्यमन · अभिश्री कोठारी</p><div><span>विजी फाइनेंस लिमिटेड</span><span>श्री विजयभाई नगीनचंद कोठारी चैरिटेबल ट्रस्ट, इंदौर</span></div></section>
         <UpdhanProgrammeNav />

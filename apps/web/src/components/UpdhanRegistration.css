@@ -46,3 +46,6 @@
   .ur-form .ur-upload { padding: 14px; }
   .ur-form .ur-camera-button { width: 100%; }
 }
+
+.ur-phone-group { display: grid; grid-template-columns: minmax(80px, 7rem) minmax(0, 1fr); gap: 8px; align-items: start; }
+.ur-phone-code { min-width: 0; }

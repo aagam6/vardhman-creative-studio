@@ -137,3 +137,15 @@
 .vp-page .vp-hero-actions { flex-wrap: wrap; }
 .vp-page .vp-event-strip > div { min-width: 0; }
 .vp-page .vp-event-strip .vp-strip-place { align-self: center; }
+
+.vp-page .vp-date-pair {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+}
+.vp-date-pair > div { display: grid; gap: 4px; padding: 10px clamp(10px, 1.4vw, 20px); }
+.vp-date-pair > div + div { border-inline-start: 1px solid #d5dfd2; }
+.vp-date-pair time { font-size: var(--vp-type-body); font-weight: 700; }
+.vp-page .vp-date-pair small { margin: 0; }
+.vp-hero-location small { display: block; font-size: var(--vp-type-body); font-weight: 500; }
