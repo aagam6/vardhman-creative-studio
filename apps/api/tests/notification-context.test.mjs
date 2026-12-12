@@ -8,7 +8,8 @@ test('store reminder uses booking contact once for multiple attendees with stabl
  const session=programme.sessions[1],jobs=[];
  const db={beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},release(){},execute:async(sql)=>[sql.includes('FROM ayambil_bookings')?[{status:'active',whatsapp_consent:1,mobile:'12025550123',contact_name:'Synthetic family'}]:[{id:'one',full_name:'Synthetic One',snapshot:{sessions:[session]}},{id:'two',full_name:'Synthetic Two',snapshot:{sessions:[session]}}]]};
  const store=createStore({getConnection:async()=>db},{});
- await store.enqueueReminder({enqueue:async(db,item)=>jobs.push(item)},'synthetic-booking');
+ const originalNow=Date.now;Date.now=()=>Date.parse('2026-10-01T12:00:00.000Z');
+ try{await store.enqueueReminder({enqueue:async(db,item)=>jobs.push(item)},'synthetic-booking');}finally{Date.now=originalNow;}
  assert.equal(jobs.length,1);assert.equal(jobs[0].dedupe,'booking:synthetic-booking');assert.equal(jobs[0].context.attendeeName,'Synthetic family');assert.equal(jobs[0].context.to,'12025550123');assert.equal(jobs[0].context.eventDate,session.date);assert.doesNotMatch(JSON.stringify(jobs[0].context),/Synthetic Two|passLink/);
 });
 test('individual contexts preserve both canonical evening associations and reject missing/crossed URLs',()=>{
