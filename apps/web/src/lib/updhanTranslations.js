@@ -181,6 +181,18 @@ export const updhanTranslationRows=[
  ['अचलगढ़, राजस्थान में उपधान की पावन साधना। कार्यक्रम, गुरु भगवंतों का सान्निध्य, वीडियो और पंजीकरण की जानकारी।','Updhan sadhana in Achalgarh, Rajasthan. Programme, spiritual guidance, video and registration information.','અચલગઢ, રાજસ્થાનમાં ઉપધાનની પાવન સાધના. કાર્યક્રમ, ગુરુ ભગવંતોનું સાન્નિધ્ય, વીડિયો અને નોંધણીની માહિતી.'],
  ['विजयपताका – उपधान – महोत्सव 2027','Vijaypataka – Updhan – Mahotsav 2027','વિજયપતાકા – ઉપધાન – મહોત્સવ ૨૦૨૭'],['एक यात्रा… स्वयं से स्वयं तक। 25 अप्रैल — 12 जून 2027 · अचलगढ़, राजस्थान।','A journey… back to yourself. 25 April — 12 June 2027 · Achalgarh, Rajasthan.','એક યાત્રા… સ્વયંથી સ્વયં સુધી. ૨૫ એપ્રિલ — ૧૨ જૂન ૨૦૨૭ · અચલગઢ, રાજસ્થાન.'],['अचलगढ़ के जैन मंदिर का ऐतिहासिक चित्र','Historic image of the Jain temple at Achalgarh','અચલગઢના જૈન મંદિરનું ઐતિહાસિક ચિત્ર'],
 ];
+updhanTranslationRows.push(
+["प्रवेश शुल्क कितना है?", "What is the admission fee?", "પ્રવેશ ફી કેટલી છે?"],
+["प्रवेश शुल्क ₹0 है। प्रवेश आयोजक की मंज़ूरी से होगा। आवेदन जमा करने या पंजीकरण नंबर मिलने से प्रवेश की पुष्टि नहीं होती।", "Admission is free (₹0), subject to organizer approval. Submitting an application or receiving a registration number does not confirm admission.", "પ્રવેશ ફી ₹0 છે. પ્રવેશ આયોજકની મંજૂરીથી મળશે. અરજી મોકલવાથી કે નોંધણી નંબર મળવાથી પ્રવેશની પુષ્ટિ થતી નથી."],
+["₹1,000 की बुकिंग राशि कब जमा करनी है?", "When should I pay the ₹1,000 booking deposit?", "₹1,000ની બુકિંગ રકમ ક્યારે ભરવાની છે?"],
+["ऑनलाइन और कागज़ी आवेदन, दोनों के लिए प्रवेश की मंज़ूरी के बाद ₹1,000 की वापसी योग्य बुकिंग राशि जमा करनी है। यह प्रवेश शुल्क से अलग है। भुगतान और वापसी की प्रक्रिया के लिए आयोजक से संपर्क करें।", "For online and paper applications, pay the refundable ₹1,000 booking deposit after admission approval. This is separate from the admission fee. Contact the organizer for payment and refund instructions.", "ઑનલાઇન અને કાગળ પરની અરજી, બંને માટે પ્રવેશની મંજૂરી પછી ₹1,000ની પરતપાત્ર બુકિંગ રકમ ભરવાની છે. આ પ્રવેશ ફીથી અલગ છે. ચુકવણી અને પરત મેળવવાની પ્રક્રિયા માટે આયોજકનો સંપર્ક કરો."],
+["आवेदन की अंतिम तारीख क्या है?", "What is the application deadline?", "અરજી કરવાની છેલ્લી તારીખ કઈ છે?"],
+["आवेदन जमा करने की अंतिम तारीख 20 फ़रवरी 2027 है। अपनी जानकारी और फोटो तैयार रखकर आवेदन भरें।", "The application deadline is 20 February 2027. Keep your details and photograph ready before applying.", "અરજી કરવાની છેલ્લી તારીખ 20 ફેબ્રુઆરી 2027 છે. અરજી કરતાં પહેલાં તમારી વિગતો અને ફોટો તૈયાર રાખો."],
+["महोत्सव स्थल तक कैसे पहुँचें?", "How do I reach the event venue?", "મહોત્સવના સ્થળે કેવી રીતે પહોંચવું?"],
+["महोत्सव अचलगढ़, माउंट आबू, राजस्थान में है। नीचे दिए गए Google Maps बटन से अपने स्थान से अचलगढ़ तक का रास्ता देखें। यात्रा की बुकिंग से पहले प्रवेश की मंज़ूरी और पहुँचने की जानकारी आयोजक से पक्की करें।", "The event is in Achalgarh, Mount Abu, Rajasthan. Use the Google Maps button below to get directions from your location to Achalgarh. Confirm admission approval and arrival details with the organizer before booking travel.", "મહોત્સવ અચલગઢ, માઉન્ટ આબુ, રાજસ્થાનમાં છે. નીચેના Google Maps બટનથી તમારા સ્થાનથી અચલગઢ સુધીનો રસ્તો જુઓ. મુસાફરી બુક કરતાં પહેલાં પ્રવેશની મંજૂરી અને પહોંચવાની વિગતો આયોજક પાસેથી પાકી કરો."],
+["अचलगढ़ तक रास्ता देखें", "Get directions to Achalgarh", "અચલગઢ સુધીનો રસ્તો જુઓ"],
+["पहुँचने का रास्ता", "Directions", "પહોંચવાનો રસ્તો"]
+);
 const dictionary=new Map();
 for(const row of updhanTranslationRows)for(const text of row)dictionary.set(text,row);
 export function translateUpdhan(value,language='hi'){
