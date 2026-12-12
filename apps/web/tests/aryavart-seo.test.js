@@ -38,3 +38,14 @@ test('pre-rendered Aryavart path is internally served before slash normalization
   assert.ok(routeRule >= 0, 'the physical directory is internally mapped to its static index');
   assert.ok(slashRule > routeRule, 'route mapping runs before generic trailing-slash redirects');
 });
+
+test('PVC recording directory avoids slash-normalization redirects and short Updhan URL is canonicalized', async () => {
+  const rules = await readFile(new URL('../public/.htaccess', import.meta.url), 'utf8');
+  const pvcRule = rules.indexOf('RewriteRule ^pvclive/?$ pvclive/index.html [END]');
+  const updhanAlias = rules.indexOf('RewriteRule ^updhan/?$ /vijaypataka-updhan-mahotsav [R=301,L]');
+  const slashRule = rules.indexOf('RewriteRule ^(.*)/$ /$1 [R=301,L]');
+  assert.ok(pvcRule >= 0, 'the physical PVC directory is internally mapped to its static index');
+  assert.ok(slashRule > pvcRule, 'the static PVC mapping runs before the generic slash rule');
+  assert.ok(updhanAlias >= 0, 'the short Updhan URL permanently redirects to the canonical event page');
+  assert.ok(slashRule > updhanAlias, 'the alias is handled before generic slash normalization');
+});
