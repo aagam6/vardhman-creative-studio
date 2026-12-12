@@ -4,7 +4,7 @@ export const updhanRegistrationSeo = {
  title: 'आवेदन फॉर्म | विजयपताका उपधान महोत्सव 2027',
  description: 'विजयपताका उपधान महोत्सव 2027 के लिए ऑनलाइन आवेदन करें। फोटो और संपर्क विवरण तैयार रखें। आवेदन की अंतिम तारीख 20 फ़रवरी 2027 है। प्रवेश आयोजक की मंज़ूरी से होगा।',
 };
-export const updhanVenueMapUrl='https://maps.app.goo.gl/wKFSDajM3VrDpMss8';
+export const updhanVenueMapUrl='https://www.google.com/maps?cid=9450085391679345143';
 export const updhanSeo={
  url:'https://vardhmancreativestudio.com/vijaypataka-updhan-mahotsav',
  title:'विजयपताका उपधान महोत्सव 2027 | अचलगढ़, राजस्थान',
