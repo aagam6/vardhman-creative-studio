@@ -189,8 +189,8 @@ updhanTranslationRows.push(
 ["आवेदन की अंतिम तारीख क्या है?", "What is the application deadline?", "અરજી કરવાની છેલ્લી તારીખ કઈ છે?"],
 ["आवेदन जमा करने की अंतिम तारीख 20 फ़रवरी 2027 है। अपनी जानकारी और फोटो तैयार रखकर आवेदन भरें।", "The application deadline is 20 February 2027. Keep your details and photograph ready before applying.", "અરજી કરવાની છેલ્લી તારીખ 20 ફેબ્રુઆરી 2027 છે. અરજી કરતાં પહેલાં તમારી વિગતો અને ફોટો તૈયાર રાખો."],
 ["महोत्सव स्थल तक कैसे पहुँचें?", "How do I reach the event venue?", "મહોત્સવના સ્થળે કેવી રીતે પહોંચવું?"],
-["महोत्सव अचलगढ़, माउंट आबू, राजस्थान में है। नीचे दिए गए Google Maps बटन से अपने स्थान से अचलगढ़ तक का रास्ता देखें। यात्रा की बुकिंग से पहले प्रवेश की मंज़ूरी और पहुँचने की जानकारी आयोजक से पक्की करें।", "The event is in Achalgarh, Mount Abu, Rajasthan. Use the Google Maps button below to get directions from your location to Achalgarh. Confirm admission approval and arrival details with the organizer before booking travel.", "મહોત્સવ અચલગઢ, માઉન્ટ આબુ, રાજસ્થાનમાં છે. નીચેના Google Maps બટનથી તમારા સ્થાનથી અચલગઢ સુધીનો રસ્તો જુઓ. મુસાફરી બુક કરતાં પહેલાં પ્રવેશની મંજૂરી અને પહોંચવાની વિગતો આયોજક પાસેથી પાકી કરો."],
-["अचलगढ़ तक रास्ता देखें", "Get directions to Achalgarh", "અચલગઢ સુધીનો રસ્તો જુઓ"],
+["महोत्सव अचलगढ़, माउंट आबू, राजस्थान में है। नीचे दिए गए Google Maps बटन से आयोजक का दिया हुआ स्थान खोलें, फिर Directions चुनकर अपना शुरुआती स्थान भरें। यात्रा की बुकिंग से पहले प्रवेश की मंज़ूरी और पहुँचने की जानकारी आयोजक से पक्की करें।", "The event is in Achalgarh, Mount Abu, Rajasthan. Use the Google Maps button below to open the location supplied by the organizer, then choose Directions and enter your starting point. Confirm admission approval and arrival details with the organizer before booking travel.", "મહોત્સવ અચલગઢ, માઉન્ટ આબુ, રાજસ્થાનમાં છે. નીચેના Google Maps બટનથી તમારા સ્થાનથી Google Maps પર રસ્તો જુઓ. મુસાફરી બુક કરતાં પહેલાં પ્રવેશની મંજૂરી અને પહોંચવાની વિગતો આયોજક પાસેથી પાકી કરો."],
+["Google Maps पर रास्ता देखें", "Get directions on Google Maps", "Google Maps પર રસ્તો જુઓ"],
 ["पहुँचने का रास्ता", "Directions", "પહોંચવાનો રસ્તો"]
 );
 const dictionary=new Map();
