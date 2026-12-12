@@ -10,6 +10,14 @@
 	# cannot alternate between /aryavart-ka-gaurav and /aryavart-ka-gaurav/.
 	RewriteRule ^aryavart-ka-gaurav/?$ aryavart-ka-gaurav/index.html [END]
 
+	# Keep the pre-rendered recording route on its canonical slashless URL.
+	# Without this internal map, Apache adds a directory slash and the client
+	# normalizer removes it, creating an ERR_TOO_MANY_REDIRECTS loop.
+	RewriteRule ^pvclive/?$ pvclive/index.html [END]
+
+	# Preserve the short public event URL as a permanent alias to the canonical page.
+	RewriteRule ^updhan/?$ /vijaypataka-updhan-mahotsav [R=301,L]
+
 	# Remove trailing slash except for directories
 	RewriteCond %{REQUEST_FILENAME} !-d
 	RewriteRule ^(.*)/$ /$1 [R=301,L]
