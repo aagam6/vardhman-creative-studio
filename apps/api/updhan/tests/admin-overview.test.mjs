@@ -21,3 +21,17 @@ test('review/today quick filters apply to both count and rows and use UTC bounds
  calls.length=0;await assert.rejects(service.list(actor,{from:'2027-02-29'}),e=>e.status===400);assert.equal(calls.length,0);
  await service.list(actor,{from:'2027-04-25',to:'2027-04-25'});for(const c of calls)assert.deepEqual(c.args,['2027-04-24 18:30:00','2027-04-25 18:30:00']);
 });
+
+test('sadhana totals and drill-down use the saved option ID and exclude Trash',async()=>{
+ const {calls,service}=fixture();
+ await service.summary(actor);
+ const categories=calls.find(call=>call.sql.includes('AS applications FROM updhan_options'));
+ assert.match(categories.sql,/a.event_id=o.event_id AND a.status<>'trashed'.*option_snapshot/);
+ calls.length=0;
+ await service.list(actor,{sadhanaId:'option-01'});
+ assert.equal(calls.length,2);
+ for(const call of calls){
+  assert.match(call.sql,/a.status<>'trashed' AND JSON_UNQUOTE\(JSON_EXTRACT\(a.option_snapshot,'\$.id'\)\)=\?/);
+  assert.deepEqual(call.args,['option-01']);
+ }
+});
