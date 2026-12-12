@@ -11,8 +11,10 @@ const copy = {
 export default function UpdhanBrochure() {
   const {language} = useUpdhanLanguage();
   const [heading, deposit, refundable, terms, deadline, date, download] = copy[language];
+  const admission = {hi:'प्रवेश शुल्क: ₹0। प्रवेश आयोजक की मंज़ूरी से होगा।',gu:'પ્રવેશ ફી: ₹0. પ્રવેશ આયોજકની મંજૂરીથી મળશે.',en:'Admission fee: ₹0. Admission is subject to organizer approval.'}[language];
   return <section className="vp-brochure vp-section" lang={language}>
     <h2>{heading}</h2>
+    <p>{admission}</p>
     <div className="vp-brochure-summary">
       <div className="vp-booking-note">
         <h3>{deposit}</h3>

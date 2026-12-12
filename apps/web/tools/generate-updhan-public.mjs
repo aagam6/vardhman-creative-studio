@@ -6,7 +6,7 @@ import {updhanConfig} from '../src/lib/updhanConfig.js';
 import {categories} from '../src/lib/updhanRegistration.js';
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const brochure = 'https://vardhmancreativestudio.com/vijaypataka-updhan-2027-brochure.pdf';
-const bookingHtml = `<h2>आवेदन और बुकिंग</h2><p>आवेदन जमा करने की अंतिम तारीख <time datetime="2027-02-20">20 फ़रवरी 2027</time> है। ऑनलाइन और कागज़ी आवेदन, दोनों के लिए प्रवेश की मंज़ूरी के बाद ₹1,000 की वापसी योग्य बुकिंग राशि जमा करें।</p><p><a href="${brochure}">प्रवेशपत्र PDF डाउनलोड करें</a></p>`;
+const bookingHtml = `<h2>आवेदन और बुकिंग</h2><p>प्रवेश शुल्क ₹0 है। प्रवेश आयोजक की मंज़ूरी से होगा।</p><p>आवेदन जमा करने की अंतिम तारीख <time datetime="2027-02-20">20 फ़रवरी 2027</time> है। ऑनलाइन और कागज़ी आवेदन, दोनों के लिए प्रवेश की मंज़ूरी के बाद ₹1,000 की वापसी योग्य बुकिंग राशि जमा करें।</p><p><a href="${brochure}">प्रवेशपत्र PDF डाउनलोड करें</a></p>`;
 const staticFallbackCss = `<style id="updhan-static-fallback-styles">
 #root:has(>.updhan-static-fallback){min-height:100vh;background:#f7f5ef;color:#26332d;padding:clamp(28px,6vw,84px) 22px;font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif}
 #root>.updhan-static-fallback{box-sizing:border-box;max-width:920px;margin:0 auto;padding:clamp(26px,5vw,64px);background:#fffefa;border:1px solid #e5dfd2;border-radius:18px;box-shadow:0 18px 60px #27372b12;line-height:1.8;font-size:17px}
