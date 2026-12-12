@@ -63,7 +63,8 @@ function App() {
                     <Route path="/500-akhand-ayambil-vijayollas/manan-sanghvi" element={<AyambilEveningPage eventDate="2026-11-02" />} />
                     <Route path="/500-akhand-ayambil-vijayollas/sairam-dave" element={<AyambilEveningPage eventDate="2026-11-03" />} />
                     <Route path="/500-akhand-ayambil-vijayollas/passes" element={<AyambilPassDownloadPage />} />
-                    <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                    <Route path="/privacy-policy" element={<AgencyPrivacyPolicyPage />} />
+                    <Route path="/param-vir-chakra/privacy-policy" element={<PrivacyPolicyPage />} />
                     <Route path="/privacy" element={<AgencyPrivacyPolicyPage />} />
                     <Route path="/terms" element={<AgencyTermsOfServicePage />} />
                     {/* Aryavart Ka Gaurav Book Landing Page */}
