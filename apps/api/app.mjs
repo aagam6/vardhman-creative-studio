@@ -166,6 +166,12 @@ export function createApp({updhanRouter,leadRouter,legacyLeadRouter,store,config
   app.use(['/admin/ayambil','/500-akhand-ayambil-vijayollas/passes','/500-akhand-ayambil-vijayollas/respond'],(req,res,next)=>{res.set({'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});next();});
   app.get('/500-akhand-ayambil-vijayollas/respond',async(req,res,next)=>{try{const html=await readFile(join(staticDirectory,'index.html'),'utf8');res.set('X-Robots-Tag','noindex, nofollow').type('html').send(html.replace(/<!-- Meta Pixel Code -->[\s\S]*?<!-- End Meta Pixel Code -->/g,'').replace(/<noscript>[\s\S]*?<\/noscript>/g,''));}catch(e){next(e);}});
   app.use(publicSeo);
+  // Node/Express is the public runtime on Hostinger, so the repository's
+  // .htaccess rewrite is not applied here. Serve this physical directory
+  // directly to avoid express.static's slash redirect fighting the client
+  // URL normalizer on /pvclive.
+  app.get(['/pvclive','/pvclive/index.html'],(req,res)=>res.sendFile('pvclive/index.html',{root:staticDirectory}));
+  app.get(['/updhan','/updhan/'],(req,res)=>res.redirect(301,'/vijaypataka-updhan-mahotsav'));
   // Hostinger's document root is separate from Node's staticDirectory. Its
   // slash removal otherwise loops with express.static's directory redirect.
   app.get(['/vijaypataka-updhan-mahotsav','/vijaypataka-updhan-mahotsav/index.html'],(req,res)=>res.sendFile('vijaypataka-updhan-mahotsav/index.html',{root:staticDirectory}));
