@@ -119,9 +119,9 @@ export default function EventFooter() {
             <ul className="space-y-3 text-sm">
               <li>
                 <Link 
-                  to="/privacy-policy" 
+                  to="/param-vir-chakra/privacy-policy" 
                   className={`flex items-center gap-1.5 transition-colors ${
-                    isLinkActive('/privacy-policy') ? 'text-[#ff9933] font-semibold' : 'hover:text-[#ff9933]'
+                    isLinkActive('/param-vir-chakra/privacy-policy') ? 'text-[#ff9933] font-semibold' : 'hover:text-[#ff9933]'
                   }`}
                 >
                   <ChevronRight className="h-3 w-3" /> Privacy Policy
@@ -129,7 +129,7 @@ export default function EventFooter() {
               </li>
               <li>
                 <Link 
-                  to="/privacy-policy#terms" 
+                  to="/param-vir-chakra/privacy-policy#terms" 
                   className="flex items-center gap-1.5 hover:text-[#ff9933] transition-colors"
                 >
                   <ChevronRight className="h-3 w-3" /> Terms & Conditions
